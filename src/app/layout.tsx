@@ -11,6 +11,8 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
+  // Absolute URLs for canonical and Open Graph.
+  metadataBase: new URL("https://staffly.com.mx"),
   title: {
     default: "Staffly — Software & Tech",
     template: "%s · Staffly",

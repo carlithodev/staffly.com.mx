@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    image: staffly-web
+    container_name: staffly-web
+    # Comes back on its own after a crash or a server reboot.
+    restart: unless-stopped
+    # Only reachable from the server itself; the public way in is the Cloudflare tunnel.
+    ports:
+      - "127.0.0.1:3000:3000"
