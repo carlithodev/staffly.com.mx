@@ -8,3 +8,16 @@ services:
     # Only reachable from the server itself; the public way in is the Cloudflare tunnel.
     ports:
       - "127.0.0.1:3000:3000"
+
+  # Publishes the site at staffly.com.mx without opening router ports. The
+  # tunnel's public hostname points to http://staffly-web:3000.
+  tunnel:
+    image: cloudflare/cloudflared:2026.11.2
+    container_name: staffly-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      # Lives in /opt/staffly/.env on the server, never in the repo.
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?TUNNEL_TOKEN missing in .env}
+    depends_on:
+      - web
