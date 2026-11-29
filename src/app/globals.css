@@ -1,0 +1,1794 @@
+@import "tailwindcss";
+
+/* ============================================================
+   STAFFLY — DESIGN TOKENS
+   Single source of truth for color, type, radius, shadow, motion.
+   Never hardcode a hex or a magic value in a component:
+   add a token here first, then use its utility.
+
+   Palette sampled from the official logo (public/logo.webp):
+   brand blue #294DFE · ink navy #061938
+
+   The hero illustration keeps its own, slightly lighter azure (#016DFD,
+   sampled from the avatar artwork) so the characters and the scene read as
+   one piece. UI chrome uses the logo blue below.
+   ============================================================ */
+
+@theme {
+  /* --- Brand blue (from the logo mark) --- */
+  --color-brand-50: #eef1ff;
+  --color-brand-100: #dfe4ff;
+  --color-brand-200: #c3ccff;
+  --color-brand-300: #9cabff;
+  --color-brand-400: #6c80ff;
+  --color-brand-500: #294dfe;
+  --color-brand-600: #1b38e0;
+  --color-brand-700: #182cb4;
+  --color-brand-800: #1a2b90;
+  --color-brand-900: #1b2b72;
+
+  /* --- Ink / navy neutrals --- */
+  --color-ink-50: #f5f8fc;
+  --color-ink-100: #e9eef6;
+  --color-ink-200: #d5dce9;
+  --color-ink-300: #aeb9ce;
+  --color-ink-400: #8290ac;
+  --color-ink-500: #5a6887;
+  --color-ink-600: #3d4a6e;
+  --color-ink-700: #2a3457;
+  --color-ink-800: #1b2342;
+  --color-ink-900: #061938;
+
+  /* --- Semantic roles (light, minimal) --- */
+  --color-background: #ffffff;
+  --color-surface: var(--color-ink-50);
+  --color-surface-raised: #ffffff;
+  --color-foreground: var(--color-ink-800);
+  --color-muted: var(--color-ink-500);
+  --color-subtle: var(--color-ink-400);
+  --color-line: #e3eaf4;
+  --color-brand: var(--color-brand-500);
+  --color-brand-fg: #ffffff;
+
+  /* Status colours for the live demo's UI (and any future real UI). */
+  --color-ok-50: #e7f6ec;
+  --color-ok-600: #1a7f43;
+  --color-warn-50: #fff3d9;
+  --color-warn-600: #9a5b00;
+  /* The removed side of a diff (Metodología · Desarrollo). */
+  --color-err-600: #c93a4e;
+  --color-bad-50: #fdeaea;
+  --color-bad-600: #b8352b;
+
+  /* Window controls of the demo's browser chrome. */
+  --color-mac-red: #ff5f57;
+  --color-mac-yellow: #febc2e;
+  --color-mac-green: #28c840;
+
+  /* Home page 5's live demo: FaceSync's own surfaces (from the app's source)
+     and Windows' file explorer. */
+  --color-fs-bg: #070710;
+  --color-fs-panel: #0b0c14;
+  --color-win-mica: #e6ecf6;
+  --color-win-bar: #f5f8fc;
+  --color-win-text: #1d2430;
+  --color-win-dim: #626b7a;
+  --color-win-hover: #eaf3fc;
+  --color-win-sel: #cfe6fa;
+
+  /* Home page 6's demo: a job under way. */
+  --color-trade-warm: #f5a524;
+
+
+  /* --- Typography --- */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* No webfont for mono: nothing on the site uses it, and Geist Mono was being
+     preloaded on every visit. System monospace if a component ever needs it. */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-display: clamp(2.5rem, 1.35rem + 4.6vw, 4.5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+  /* Hero headline in the two-column layout (lg+). Sized from its column, not
+     the viewport: the column is 44% of (100vw − gutters − gap), and the
+     longest rotating phrase is ~6.1em wide, so this is that width / 6.2.
+     Below lg the copy has the full width and uses --text-display. */
+  --text-display-split: clamp(2.5rem, 7.1vw - 0.5625rem, 4.5rem);
+  --text-display-split--line-height: 1.04;
+  --text-display-split--letter-spacing: -0.035em;
+  --text-headline: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
+  --text-headline--line-height: 1.1;
+  --text-headline--letter-spacing: -0.025em;
+  --text-lead: clamp(1.0625rem, 0.97rem + 0.42vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  /* Hero on phones and portrait tablets (everything that isn't `desk`).
+     Sized from the screen's height AND width, so a tall phone gets a bigger
+     headline instead of empty gaps. The width bound is the gutter-less screen
+     / 7: the h1 is capped at 7em, which always breaks as
+     "Sistemas / diseñados / alrededor de / <phrase>" — the longest phrase,
+     "tus empleados", is 6.62em. Measured, not guessed. */
+  --text-hero: clamp(2.25rem, min(5.8svh, (100vw - 2rem) / 7), 5.5rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.035em;
+  --text-hero-lead: clamp(1rem, 2.1svh, 1.35rem);
+  --text-hero-lead--line-height: 1.6;
+
+  /* Home page 2 headline ("Menos tareas manuales…"), four set lines.
+     Stacked: from the screen's height and width; the widest line, "Más
+     posibilidades", must fit the gutter-less screen, hence the / 9.2.
+     Desktop (-split): from its 45% column, capped by the screen's height. */
+  --text-why: clamp(1.875rem, min(4.9svh, (100vw - 2rem) / 9.2), 3.5rem);
+  --text-why--line-height: 1.04;
+  --text-why--letter-spacing: -0.035em;
+  --text-why-split: clamp(2.25rem, min(4.2vw, 7svh), 3.75rem);
+  --text-why-split--line-height: 1.04;
+  --text-why-split--letter-spacing: -0.035em;
+
+  /* Section headline (home page 3, "Todo comienza con una idea."): one
+     centred line on desktop, from the screen's width and height. */
+  --text-section: clamp(1.875rem, min(4.4vw, 6svh), 3.25rem);
+  --text-section--line-height: 1.08;
+  --text-section--letter-spacing: -0.03em;
+
+  /* Technology pill on phones / portrait tablets (home page 4). Everything
+     in the pill is in em, so the whole pill scales as one piece with the
+     screen's height. Kept compact (Ian, 2026-11-21: 15–20px read too big on
+     phones): 14px on most phones (48px pill), up to 16px on the tallest and
+     the iPad. Desktop pills keep their own fixed sizes. */
+  --text-tech-pill: clamp(0.875rem, 1.6svh, 1rem);
+
+  /* Footer: titles and links. */
+  --text-footer: 0.84375rem;
+
+  /* E-ffly's name (home page 6), as big as its column allows. "E-ffly" is
+     ~2.5em wide: stacked it's the screen's width and height, on desktop half
+     the container. */
+  --text-effly: clamp(5.25rem, min(27vw, 16svh), 10rem);
+  --text-effly--line-height: 1;
+  --text-effly--letter-spacing: -0.055em;
+  /* Its description, stacked: three lines on every phone (21.6em wide at most). */
+  --text-effly-lead: clamp(0.95rem, min(2.1svh, (100vw - 2rem) / 21.6), 1.2rem);
+  --text-effly-lead--line-height: 1.6;
+  /* Home page 7's text, stacked. */
+  --text-about-lead: clamp(0.95rem, min(2.1svh, (100vw - 2rem) / 21.6), 1.2rem);
+  --text-about-lead--line-height: 1.6;
+  --text-effly-split: clamp(7rem, min(15vw, 27svh), 13.5rem);
+  --text-effly-split--line-height: 1;
+  --text-effly-split--letter-spacing: -0.055em;
+
+  /* Soluciones pages, hero headline: four set lines, the widest is
+     "Automatizaciones" (8.1em). Stacked: the screen's height and width.
+     Desktop (-split): its 47% column, capped by the screen's height. */
+  --text-solution: clamp(2rem, min(5.2svh, (100vw - 2rem) / 8.4), 4.5rem);
+  --text-solution--line-height: 1.04;
+  --text-solution--letter-spacing: -0.035em;
+  --text-solution-split: clamp(2.5rem, min(4.5vw, 9svh), 4rem);
+  --text-solution-split--line-height: 1.04;
+  --text-solution-split--letter-spacing: -0.035em;
+
+  /* Their sections' headlines: two set lines beside a visual; the widest one,
+     "de respuestas fijas.", is 8.71em. Stacked: the screen's height and width.
+     Desktop (-split): the intro's column is the narrowest (35% at 1024px) and
+     its widest line is 7.72em. */
+  --text-story: clamp(1.75rem, min(4.3svh, (100vw - 2rem) / 9.2), 2.75rem);
+  --text-story--line-height: 1.1;
+  --text-story--letter-spacing: -0.03em;
+  --text-story-split: clamp(2rem, min(3.6vw, 5.6svh), 2.75rem);
+  --text-story-split--line-height: 1.1;
+  --text-story-split--letter-spacing: -0.03em;
+  /* Their text, stacked: 20.4em wide on every phone, so it breaks into the
+     same lines on all of them. */
+  --text-story-body: clamp(1rem, min(2.6svh, (100vw - 2rem) / 20.4), 1.25rem);
+  --text-story-body--line-height: 1.65;
+
+  /* Metodología pages, the stage's name: two set lines; the widest stage
+     word, "requerimientos.", is ~8.2em. The screen's width and height. */
+  --text-method: clamp(2.25rem, min(6svh, (100vw - 2rem) / 8.8), 4rem);
+  --text-method--line-height: 1.04;
+  --text-method--letter-spacing: -0.035em;
+
+  /* --- Radius --- */
+  --radius-card: 1rem;
+  --radius-panel: 1.75rem;
+
+  /* --- Shadow (soft, plastic-toy diffusion) --- */
+  --shadow-card: 0 1px 2px rgb(27 35 66 / 0.04), 0 10px 28px -12px rgb(27 35 66 / 0.14);
+  --shadow-lift: 0 2px 6px rgb(27 35 66 / 0.05), 0 24px 56px -20px rgb(27 35 66 / 0.22);
+  --shadow-brand: 0 10px 28px -10px rgb(41 77 254 / 0.45);
+
+  /* Halo under an outline button. No slab, no second surface — just tinted
+     air, so the control floats without ever reading as a filled shape. */
+  --shadow-float: 0 10px 26px -14px rgb(41 77 254 / 0.5);
+  --shadow-float-hover: 0 18px 38px -16px rgb(41 77 254 / 0.6);
+  --shadow-float-press: 0 5px 14px -10px rgb(41 77 254 / 0.45);
+
+  /* The header's hairline under the bar, drawn as a shadow so it takes no
+     layout space: a real 1px border made the page 1px taller than the screen. */
+  --shadow-hairline: 0 1px 0 0 color-mix(in srgb, var(--color-line) 70%, transparent);
+
+  /* A real app window in the hero's live demo: hairline edge, contact shadow
+     and a long navy drop, like an OS window. */
+  --shadow-window: 0 0 0 1px rgb(6 25 56 / 0.06), 0 2px 4px rgb(6 25 56 / 0.06), 0 26px 50px -18px rgb(6 25 56 / 0.45);
+
+  /* Home page 2: the benefit card in focus — blue air under it. */
+  --shadow-why-active: 0 2px 6px rgb(27 35 66 / 0.04), 0 22px 44px -20px rgb(41 77 254 / 0.42);
+
+  /* Home page 8: the form's card, floating over blue air. */
+  --shadow-idea: 0 2px 6px rgb(27 35 66 / 0.04), 0 34px 70px -30px rgb(41 77 254 / 0.38);
+
+  /* --- Motion --- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Home page 6's demo: each business's own system has its own colour. The
+   window sets --trade* (data-trade) and these utilities read it where they're
+   used, hence `inline`. */
+@theme inline {
+  --color-trade: var(--trade, var(--color-brand-500));
+  --color-trade-soft: var(--trade-soft, var(--color-brand-50));
+}
+
+/* Layout rhythm — used by the .container-page helper below */
+:root {
+  --page-max: 1240px;
+  --page-gutter: 1rem;
+  /* Compact header on phones and tablets (< lg); full size from lg up. */
+  --header-h: 3.5rem;
+  --logo-h: 22px;
+  /* Stacked hero rhythm. The block uses this as its padding AND its gap, and
+     is distributed with space-evenly, so whatever height is left over lands
+     equally above, between and below the elements: outer margin = inner gap
+     on every phone. 3.1svh is the most an iPhone SE (667px) affords while
+     still fitting the demo button on the first screen. */
+  --hero-gap: clamp(0.875rem, 3.1svh, 3.5rem);
+  /* Home page 2, stacked: padding = gap, like the hero. */
+  --why-stack-gap: clamp(0.75rem, 2.6svh, 3rem);
+  /* Home page 2, desktop: space between the benefit cards, where the
+     connector line runs. */
+  --why-gap: clamp(2.5rem, 6.5vw, 5.75rem);
+  /* Space between the sections of a Soluciones page (see StoryRhythm). */
+  --story-gap: clamp(4.5rem, 12.5svh, 8rem);
+}
+
+/* Which devices get the two-column desktop hero: 1024px+ and either landscape
+   or a real mouse. A portrait iPad (coarse pointer) gets the stacked layout,
+   scaled up; a desktop browser window keeps the desktop one whatever its shape. */
+@custom-variant desk {
+  /* Block form on purpose: the one-line form splits on the comma of a media
+     query list and emits a broken selector. */
+  @media (min-width: 64rem) and (orientation: landscape) {
+    @slot;
+  }
+  @media (min-width: 64rem) and (pointer: fine) {
+    @slot;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    /* Desktop header, compacted 2026-11-19 (was 4.5rem / 30px). */
+    --header-h: 3.75rem;
+    --logo-h: 26px;
+  }
+}
+
+/* Site-wide dot grid. Applied once in the root layout, under the header, so
+   every section of every page shares one continuous pattern instead of each
+   section drawing (and cutting) its own. Same dots the hero had: ink-300 at
+   60 %, 1.2px, every 26px. */
+@utility bg-dots {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--color-ink-300) 60%, transparent) 1.2px,
+    transparent 0
+  );
+  background-size: 26px 26px;
+}
+
+/* Dots live on the first screen only (the hero), then the page is plain
+   white (decided 2026-11-20: page 2 has no dots).
+   Layer 1 is the hero's original vignette: dots fade toward the top under the
+   header and the top-left corner, strongest centre-right. Layer 2 fades them
+   out to nothing by the bottom of the first screen, so the white section
+   below starts without a line. Both are sized to the first screen (100svh
+   minus the header) and intersect; below it the mask is empty: no dots. */
+@utility dots-fade {
+  --first-screen: calc(100svh - var(--header-h));
+  -webkit-mask-image:
+    radial-gradient(ellipse 90% 75% at 58% 45%, #000 50%, transparent 88%),
+    linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 90% 75% at 58% 45%, #000 50%, transparent 88%),
+    linear-gradient(to bottom, #000 55%, transparent 100%);
+  -webkit-mask-size: 100% var(--first-screen);
+  mask-size: 100% var(--first-screen);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: top;
+  mask-position: top;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Anchors stop under the sticky header, not behind it. */
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-500);
+    color: var(--color-brand-fg);
+  }
+}
+
+@layer components {
+  /* Shared page width + gutter. Keeps every section on the same grid. */
+  .container-page {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+}
+
+/* Accessibility: kill motion when the OS asks for it. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   HERO ENTRANCE
+   CSS, not GSAP, on purpose: the server paints this copy before React
+   hydrates, so a JS-driven entrance would show the text, hide it, then
+   animate it back in. A CSS animation starts on the first paint — and
+   `both` leaves the element in its finished state, so the copy is still
+   readable if the JS never arrives.
+
+   The global reduced-motion rule collapses the duration, which lands on
+   the end frame immediately. Nothing to special-case.
+   ============================================================ */
+
+@layer components {
+  /* Rises out of a clipping parent. No fade: the mask edge does the work. */
+  .hero-rise {
+    animation: hero-rise 0.85s var(--ease-out-soft) both;
+  }
+
+  /* For blocks that have no mask of their own. */
+  .hero-lift {
+    animation: hero-lift 0.7s var(--ease-out-soft) both;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-lift {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   WORKFLOW SCENE (hero 2.5D illustration)
+   Looping micro-motion that GSAP does not drive: screen content,
+   status LEDs and hover affordances.
+   ============================================================ */
+
+@layer components {
+  .sg-root {
+    --sg-dot-glow: drop-shadow(0 0 5px rgb(1 109 253 / 0.55));
+  }
+
+  .sg-dot {
+    filter: var(--sg-dot-glow);
+  }
+
+  .sg-node {
+    cursor: default;
+  }
+
+  /* Set by WorkflowScene while the scene is off screen: freezes the CSS
+     micro-motion in place, alongside the GSAP loops it pauses itself. */
+  .sg-paused * {
+    animation-play-state: paused !important;
+  }
+
+  .sg-blink,
+  .sg-led,
+  .sg-ring,
+  .sg-chip,
+  .sg-type,
+  .sg-bar,
+  .sg-spark {
+    transform-box: fill-box;
+  }
+
+  .sg-blink {
+    animation: sg-blink 1.8s var(--ease-out-soft) infinite;
+  }
+
+  .sg-led {
+    animation: sg-blink 2.4s steps(1, end) infinite;
+  }
+
+  .sg-type {
+    transform-origin: left center;
+    animation: sg-type 3.2s var(--ease-out-soft) infinite;
+  }
+
+  .sg-bar {
+    transform-origin: bottom center;
+    animation: sg-bar 3s var(--ease-out-soft) infinite;
+  }
+
+  .sg-chip {
+    animation: sg-bob 3.4s ease-in-out infinite;
+  }
+
+  .sg-ring {
+    animation: sg-pulse 2.8s ease-in-out infinite;
+  }
+
+  .sg-spark {
+    stroke-dasharray: 160;
+    animation: sg-spark 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes sg-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes sg-type {
+  0%,
+  8% {
+    transform: scaleX(0.15);
+    opacity: 0.4;
+  }
+  40%,
+  88% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.15);
+    opacity: 0.4;
+  }
+}
+
+@keyframes sg-bar {
+  0%,
+  100% {
+    transform: scaleY(0.72);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes sg-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes sg-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+@keyframes sg-spark {
+  0% {
+    stroke-dashoffset: 160;
+  }
+  45%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   WHY STAFFLY (home page 2)
+   Blue shading of the pinned screen, the glass of the stage's floating
+   cards and their fixed 3D tilt. Motion lives in components/why (GSAP).
+   ============================================================ */
+
+@layer components {
+  /* Big pale disc top-right, like the sketch. Masked to nothing at the top
+     so the screen rolls in under the hero without an edge. */
+  .why-disc {
+    right: -18%;
+    top: -38%;
+    width: min(72vw, 72rem);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 38% 62%,
+      color-mix(in srgb, var(--color-brand-100) 55%, transparent) 0%,
+      color-mix(in srgb, var(--color-brand-50) 70%, transparent) 46%,
+      color-mix(in srgb, var(--color-brand-50) 35%, transparent) 64%,
+      transparent 71%
+    );
+    -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 52%);
+    mask-image: linear-gradient(to bottom, transparent 30%, #000 52%);
+  }
+
+  /* Soft wash rising from the bottom-left corner. */
+  .why-wash {
+    left: -16%;
+    bottom: -34%;
+    width: min(46vw, 40rem);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-brand-100) 60%, transparent) 0%,
+      transparent 68%
+    );
+  }
+
+  /* Blue light behind the character, so the stage reads as lit. */
+  .why-halo {
+    background: radial-gradient(
+      ellipse 42% 46% at 45% 58%,
+      rgb(1 109 253 / 0.13),
+      rgb(1 109 253 / 0.05) 55%,
+      transparent 75%
+    );
+  }
+
+  /* Plastic glass card: white face, a hairline of light on the rim, a solid
+     pale-blue lip under it (the card's thickness) and soft blue air. Sizes
+     in cqw, so the card scales with the stage. */
+  .why-glass {
+    background: linear-gradient(
+      165deg,
+      #ffffff 0%,
+      color-mix(in srgb, var(--color-brand-50) 45%, #ffffff) 100%
+    );
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.9),
+      0 0.55cqw 0 0 color-mix(in srgb, var(--color-brand-100) 90%, #ffffff),
+      0 2.6cqw 4.6cqw -1.4cqw rgb(41 77 254 / 0.26),
+      0 0.3cqw 0.9cqw rgb(6 25 56 / 0.05);
+    overflow: hidden;
+  }
+
+  /* Fixed tilt, as if the cards hung around the character. Static: GSAP
+     moves the wrappers, never this box. */
+  .why-tilt-l {
+    transform: perspective(900px) rotateY(16deg) rotateX(7deg) rotateZ(-2deg);
+  }
+  .why-tilt-r {
+    transform: perspective(900px) rotateY(-14deg) rotateX(6deg) rotateZ(1.5deg);
+  }
+  .why-tilt-badge-l {
+    transform: perspective(600px) rotateY(-10deg) rotateX(8deg) rotateZ(-3deg);
+  }
+  .why-tilt-badge-r {
+    transform: perspective(600px) rotateY(-12deg) rotateX(8deg) rotateZ(4deg);
+  }
+
+  /* Line + dot from the page margin into the first benefit card. As long
+     as the margin allows (the gutter plus whatever the max width leaves),
+     never past 3.75rem, never into the screen edge. */
+  .why-lead-in {
+    width: clamp(
+      0px,
+      max(var(--page-gutter), var(--page-gutter) + (100vw - var(--page-max)) / 2) - 0.75rem,
+      3.75rem
+    );
+  }
+}
+
+
+
+/* ============================================================
+   HERO LIVE DEMO (home page 1, redesigned 2026-11-20)
+   ============================================================ */
+
+/* Live demo micro-states. Only what a real app would do: a new message or
+   row fades in, the agent's typing dots pulse, an updated row is briefly
+   tinted, and the system notification slides from the top. */
+@layer components {
+  .demo-in {
+    animation: demo-in 0.22s ease-out both;
+  }
+  .demo-flash {
+    animation: demo-flash 2.4s ease-out both;
+  }
+  /* Restocked row: same tint, in green. */
+  .demo-flash-ok {
+    animation: demo-flash-ok 2.4s ease-out both;
+  }
+  /* A list item arriving: its row opens from 0 to its height (the grid
+     track animates, so the items below slide down instead of jumping). */
+  .demo-insert {
+    animation: demo-insert 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  /* "En vivo" dot: a soft ring that keeps pulsing out of it (a copy of
+     the dot that grows and fades: transform + opacity only). */
+  .demo-live {
+    position: relative;
+  }
+  .demo-live::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: demo-live 1.8s ease-out infinite;
+  }
+  .demo-drop {
+    animation: demo-drop 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  }
+  .demo-lift {
+    animation: demo-lift 0.36s ease-in both;
+  }
+  .demo-typing i {
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.9);
+    animation: demo-dot 1.2s ease-in-out infinite;
+  }
+  /* Demo off screen or tab hidden: its CSS loops stop with the script. */
+  [data-paused] .demo-live::after,
+  [data-paused] .demo-typing i {
+    animation-play-state: paused;
+  }
+  .demo-typing i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .demo-typing i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes demo-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+@keyframes demo-flash-ok {
+  from {
+    background-color: var(--color-ok-50);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes demo-insert {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+@keyframes demo-live {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+@keyframes demo-flash {
+  from {
+    background-color: var(--color-brand-100);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes demo-drop {
+  from {
+    transform: translateY(-130%);
+  }
+}
+
+@keyframes demo-lift {
+  to {
+    opacity: 0;
+    transform: translateY(-130%);
+  }
+}
+
+@keyframes demo-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+
+
+
+
+/* Home page 3: ice blue (brand-50) that rises out of the white page above
+   instead of starting on a hard line. Transparent at the top edge, full
+   colour after ~10rem (shorter on short screens). */
+@utility bg-ice-fade {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-brand-50) 0%, transparent) 0%,
+    var(--color-brand-50) clamp(6rem, 18svh, 10rem)
+  );
+  background-color: transparent;
+}
+
+
+/* Page 2's blue shading fades out over the bottom of its frame (Ian,
+   2026-11-21: page 3's fade has to start higher). Decor layer only: the
+   cards and the stage are untouched. */
+@utility why-decor-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+/* Home page 3's card rail. Full-bleed scroller whose padding (and snap
+   padding) puts the first card on the header logo's line and lets the last
+   one end on the CTA's; the cards in between run past the container so the
+   next one peeks in. No visible scrollbar: swipe, trackpad or the arrows. */
+@utility process-track {
+  --rail-pad: max(var(--page-gutter), (100% - var(--page-max)) / 2 + var(--page-gutter));
+  padding-inline: var(--rail-pad);
+  scroll-padding-inline: var(--rail-pad);
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Cards rising in, one after another, the first time the rail is reached
+   (ProcessCarousel sets data-wait, then data-enter). Without JS, or if the
+   rail was already on screen, they're just there. */
+@layer components {
+  .process-track[data-wait] .process-card {
+    opacity: 0;
+  }
+  .process-track[data-enter] .process-card {
+    animation: process-rise 0.8s var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+}
+
+@keyframes process-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+
+/* ============================================================
+   HOME PAGE 4: technology marquee
+   ============================================================ */
+
+/* Rows fade out at both screen edges instead of being cut. */
+@utility tech-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+
+@layer components {
+  /* Each track holds its list --tech-copies times (3) and slides by one copy: a loop
+     with no seam. One transform per row, nothing else animates. */
+  .tech-track {
+    animation: tech-scroll var(--tech-dur, 80s) linear infinite;
+    will-change: transform;
+  }
+  .tech-track[data-reverse] {
+    animation-direction: reverse;
+  }
+  /* Off screen (PauseOffscreen) or under the mouse: hold still. */
+  [data-paused] .tech-track {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .tech-row:hover .tech-track {
+      animation-play-state: paused;
+    }
+  }
+  /* Reduced motion: no drift; the rows can be scrolled by hand instead. */
+  @media (prefers-reduced-motion: reduce) {
+    .tech-track {
+      animation: none;
+    }
+    .tech-row {
+      overflow-x: auto;
+    }
+    /* The second copy only exists for the seamless loop: scrolling by hand
+       it would show the whole list twice. */
+    .tech-track > [aria-hidden] {
+      display: none;
+    }
+  }
+}
+
+@keyframes tech-scroll {
+  to {
+    transform: translateX(calc(-100% / var(--tech-copies, 2)));
+  }
+}
+
+
+/* ============================================================
+   HOME PAGE 5: Selected Work (cases)
+   ============================================================ */
+
+/* Page 4's ice blue leaving: the mirror of bg-ice-fade, so the page returns
+   to white without a line. Ends in solid white, not transparent: this section
+   overlaps the empty end of page 4 (HomeRhythm) and has to cover its blue. */
+@utility bg-ice-out {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-brand-50) 0%,
+    var(--color-background) clamp(6rem, 18svh, 10rem)
+  );
+}
+
+@layer components {
+  /* FaceSync's ambient light (the app's two blurred blobs, as gradients). */
+  .fs-glow {
+    background:
+      radial-gradient(60% 70% at 108% -12%, rgb(192 38 211 / 0.16), transparent 70%),
+      radial-gradient(60% 70% at 36% 118%, rgb(67 56 202 / 0.2), transparent 70%);
+  }
+  /* Between one run and the next, what's inside the windows dips out and in;
+     the windows themselves stay. */
+  .fs-body {
+    transition: opacity 0.35s ease;
+  }
+  .work-demo[data-fade] .fs-body {
+    opacity: 0;
+  }
+  .fs-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 0.6s cubic-bezier(0.45, 0.05, 0.15, 1),
+      opacity 0.3s ease;
+    filter: drop-shadow(0 0.15em 0.25em rgb(6 25 56 / 0.35));
+  }
+  .fs-cursor[data-on] {
+    opacity: 1;
+  }
+  .fs-cursor svg {
+    transition: transform 0.13s ease;
+    transform-origin: 18% 12%;
+  }
+  .fs-cursor[data-press] svg {
+    transform: scale(0.82);
+  }
+  .fs-overlay {
+    animation: fs-overlay 0.2s ease both;
+  }
+  .fs-sheet {
+    animation: fs-sheet 0.28s var(--ease-out-soft) both;
+  }
+  .fs-spin {
+    animation: fs-spin 0.8s linear infinite;
+  }
+  .fs-caret {
+    display: inline-block;
+    width: 0.09em;
+    height: 1.05em;
+    margin-left: 0.1em;
+    vertical-align: -0.16em;
+    background: currentColor;
+    animation: fs-caret 0.9s steps(1) infinite;
+  }
+  [data-paused] :is(.fs-spin, .fs-caret, .animate-pulse) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fs-overlay {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fs-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(0.9em) scale(0.97);
+  }
+}
+@keyframes fs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fs-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+
+/* ============================================================
+   HOME PAGE 6: E-ffly
+   ============================================================ */
+
+@layer components {
+  /* The name, in the brand blue with a plastic top light. */
+  .effly-name {
+    background-image: linear-gradient(to bottom, var(--color-brand-400) 8%, var(--color-brand-500) 46%, var(--color-brand-600) 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* Room for the y's tail and the first letter's edge inside the clip. */
+    padding: 0.02em 0.06em 0.16em 0.03em;
+    margin-top: -0.04em;
+    margin-bottom: -0.1em;
+  }
+
+  /* E-ffly's own space: a pool of white light with a soft plastic rim. */
+  .effly-pool {
+    background: radial-gradient(circle at 50% 42%, #fff 0 38%, color-mix(in srgb, #fff 55%, transparent) 58%, transparent 70%);
+  }
+  .effly-floor {
+    background: radial-gradient(closest-side, rgb(41 77 254 / 0.28), rgb(41 77 254 / 0.1) 60%, transparent);
+    animation: effly-floor 5s ease-in-out infinite;
+  }
+  .effly-float {
+    animation: effly-float 5s ease-in-out infinite;
+  }
+  .effly-arm {
+    transform-origin: 30.8% 85.9%;
+    animation: effly-wave 5s ease-in-out infinite;
+  }
+  .effly-sparks {
+    transform-origin: 100% 100%;
+    animation: effly-sparks 5s ease-in-out infinite;
+  }
+  .effly-eye {
+    animation: effly-blink 5s linear infinite;
+  }
+
+  /* Each business's system has its own colours. */
+  [data-trade="shoes"] {
+    --trade: #96562b;
+    --trade-soft: #f7ece2;
+  }
+  [data-trade="workshop"] {
+    --trade: #24408f;
+    --trade-soft: #e8eefb;
+  }
+  [data-trade="bakery"] {
+    --trade: #b4641a;
+    --trade-soft: #fcefdc;
+  }
+
+  /* The podium: a plastic disc, like page 2's block. */
+  .effly-podium {
+    background: linear-gradient(to bottom, #fff, var(--color-brand-50));
+    box-shadow:
+      inset 0 -0.25em 0.5em rgb(41 77 254 / 0.08),
+      0 0.75em 0 var(--color-brand-100),
+      0 0.85em 0 var(--color-brand-200),
+      0 2.2em 2.4em -0.6em rgb(41 77 254 / 0.4);
+    transform: translateY(-0.9em);
+  }
+  /* Actors on the podium: one at a time, popping in with a little bounce. */
+  .effly-actor {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(0.8em) scale(0.82) rotate(-4deg);
+    transform-origin: 50% 100%;
+    transition:
+      opacity 0.28s ease,
+      transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1),
+      visibility 0s 0.3s;
+    filter: drop-shadow(0 0.5em 0.6em rgb(6 25 56 / 0.18));
+  }
+  .effly-actor[data-on] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.12s, 0.12s, 0s;
+  }
+  /* Nobody blinks off stage. */
+  .effly-actor:not([data-on]) .effly-eye {
+    animation: none;
+  }
+
+  /* The three steps; the demo's current one lights up (data-phase). */
+  .effly-step {
+    box-shadow:
+      0 0 0 1px var(--color-ink-100),
+      var(--shadow-card);
+    transition: box-shadow 0.5s ease;
+  }
+  /* Its colour lives here, not in a utility: utilities would beat the rule
+     that turns it blue. */
+  .effly-step-title {
+    color: var(--color-ink-900);
+    transition: color 0.5s ease;
+  }
+  .effly-step img {
+    transition: transform 0.5s var(--ease-out-soft);
+  }
+  [data-phase="0"] .effly-step:nth-child(1),
+  [data-phase="1"] .effly-step:nth-child(2),
+  [data-phase="2"] .effly-step:nth-child(3) {
+    box-shadow:
+      0 0 0 1px var(--color-brand-200),
+      var(--shadow-why-active);
+    & .effly-step-title {
+      color: var(--color-brand-600);
+    }
+    & img {
+      transform: scale(1.1);
+    }
+  }
+  .effly-actor[data-hop] {
+    animation: effly-hop 0.9s cubic-bezier(0.3, 0.8, 0.4, 1) 0.1s both;
+  }
+  /* Getting dressed: a ring of light that opens and goes. */
+  .effly-burst {
+    margin-left: -6em;
+    background: radial-gradient(closest-side, transparent 46%, rgb(108 128 255 / 0.55) 60%, rgb(195 204 255 / 0.5) 72%, transparent 78%);
+    animation: effly-burst 0.8s ease-out both;
+  }
+  .effly-sweep {
+    background: linear-gradient(to bottom, transparent, rgb(108 128 255 / 0.16) 70%, rgb(41 77 254 / 0.32) 98%, transparent);
+    animation: effly-sweep 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .effly-swap {
+    animation: effly-swap 0.55s var(--ease-out-soft) both;
+  }
+  .effly-pop {
+    animation: effly-pop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+
+  [data-paused] :is(.effly-float, .effly-floor, .effly-arm, .effly-sparks, .effly-eye, .effly-sweep) {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .effly-float,
+    .effly-floor,
+    .effly-arm,
+    .effly-sparks,
+    .effly-eye,
+    .effly-actor[data-hop] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes effly-float {
+  50% {
+    transform: translateY(-3.2%);
+  }
+}
+@keyframes effly-floor {
+  50% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+}
+@keyframes effly-wave {
+  0%,
+  44%,
+  100% {
+    transform: rotate(0);
+  }
+  6% {
+    transform: rotate(-8deg);
+  }
+  14% {
+    transform: rotate(6deg);
+  }
+  22% {
+    transform: rotate(-8deg);
+  }
+  30% {
+    transform: rotate(6deg);
+  }
+  38% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes effly-sparks {
+  0%,
+  46%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  4% {
+    transform: scale(0.82);
+    opacity: 0.35;
+  }
+  10% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  18% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  26% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes effly-blink {
+  0%,
+  56%,
+  61%,
+  94%,
+  99%,
+  100% {
+    transform: scaleY(1);
+  }
+  58.5%,
+  96.5% {
+    transform: scaleY(0.06);
+  }
+}
+@keyframes effly-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  18% {
+    transform: scale(1.05, 0.94);
+  }
+  45% {
+    transform: translateY(-1.8em) rotate(3deg);
+  }
+  72% {
+    transform: scale(1.04, 0.96);
+  }
+}
+@keyframes effly-burst {
+  from {
+    opacity: 1;
+    transform: scale(0.35);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+@keyframes effly-sweep {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(270%);
+  }
+}
+@keyframes effly-swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+}
+@keyframes effly-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+
+/* ============================================================
+   HOME PAGE 7: Nosotros
+   ============================================================ */
+
+@layer components {
+  /* The time card: one lap of the dial is the five stages, 3s each. */
+  .about-hand {
+    transform-origin: 50px 50px;
+    animation: about-hand 15s linear infinite;
+  }
+  .about-arc {
+    opacity: 0.16;
+    animation: about-arc 15s linear infinite;
+    animation-delay: calc(var(--n) * 3s - 15s);
+  }
+  .about-words > * {
+    grid-area: 1 / 1;
+  }
+  .about-word {
+    opacity: 0;
+    animation: about-word 15s linear infinite;
+    animation-delay: calc(var(--n) * 3s - 15s);
+  }
+
+  [data-paused] :is(.about-hand, .about-arc, .about-word) {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.about-hand, .about-arc, .about-word) {
+      animation: none;
+    }
+    .about-arc,
+    .about-word:first-child {
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes about-hand {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes about-arc {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  24%,
+  96% {
+    opacity: 0.16;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes about-word {
+  0% {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  2.5%,
+  17.5% {
+    opacity: 1;
+    transform: none;
+  }
+  20%,
+  100% {
+    opacity: 0;
+    transform: translateY(-0.35em);
+  }
+}
+
+
+/* ============================================================
+   HOME PAGE 8: Cuéntanos tu idea
+   ============================================================ */
+
+@layer components {
+  /* Page 2's disc, lower and wider when stacked so it stays behind the form. */
+  .idea-disc {
+    top: 18%;
+    width: 150vw;
+    @variant desk {
+      top: -38%;
+      width: min(72vw, 72rem);
+    }
+  }
+  /* The character's shadow on the floor. */
+  .idea-floor {
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(6 25 56 / 0.24), rgb(41 77 254 / 0.14) 55%, transparent);
+  }
+  .idea-done {
+    animation: idea-done 0.5s var(--ease-out-soft) both;
+  }
+  .idea-check {
+    stroke-dasharray: 1;
+    animation: idea-check 0.5s 0.2s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .idea-done,
+    .idea-check {
+      animation: none;
+    }
+  }
+}
+
+@keyframes idea-done {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes idea-check {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+
+/* Sections that start right at their content need some air over them. */
+@layer components {
+  [data-section="/work/facesync"],
+  [data-section="/work/pixelsound"],
+  [data-section="/e-ffly/how-it-adapts"] {
+    scroll-margin-top: clamp(1.5rem, 5svh, 3rem);
+  }
+}
+
+
+/* Text appearing on scroll (TextReveal): page 2's entrance, for the texts of
+   the other sections. While waiting a text is only transparent, not moved, so
+   nothing that measures the page is off; `backwards` leaves nothing behind
+   once it has played. */
+@layer components {
+  [data-reveal="wait"] {
+    opacity: 0;
+  }
+  [data-reveal="in"] {
+    animation: text-reveal 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) var(--reveal-delay, 0ms) backwards;
+  }
+}
+
+@keyframes text-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+
+/* ============================================================
+   SOLUTION PAGES — Agentes IA & Automatizaciones (AgentScene, FlowCanvas,
+   AutomationPanel)
+   ============================================================ */
+@layer components {
+  /* The section after the hero, before StoryRhythm measures it: the same sum,
+     with the illustration's height (29.5rem at most), so nothing moves when it
+     does. */
+  .solution-hero + section {
+    @variant desk {
+      --hero-screen: calc(100svh - var(--header-h));
+      --intro-gap: max(0px, var(--story-gap) - (min(var(--hero-screen), 64rem) - min(29.5rem, var(--hero-screen) - 4rem)) / 2);
+    }
+  }
+
+  /* Cards coming in; the whole scene leaves together before the next one. */
+  .ai-in {
+    opacity: 0;
+    transform: translateY(1.1em) scale(0.97);
+    transition:
+      opacity 0.25s linear,
+      transform 0.25s linear;
+  }
+  .ai-in[data-on] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.45s var(--ease-out-soft),
+      transform 0.6s var(--ease-out-soft);
+  }
+  .ai-scene[data-leaving] .ai-in {
+    opacity: 0;
+    transform: translateY(-0.6em);
+    transition:
+      opacity 0.3s linear,
+      transform 0.3s var(--ease-out-soft);
+  }
+
+  .ai-line-live {
+    stroke-dasharray: 1 1.2;
+    stroke-dashoffset: 1.05;
+    opacity: 0;
+    transition: opacity 0.3s linear;
+  }
+  .ai-line[data-on] .ai-line-live {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition:
+      stroke-dashoffset 0.65s cubic-bezier(0.45, 0, 0.2, 1),
+      opacity 0.1s linear;
+  }
+  .ai-scene[data-leaving] .ai-line-live {
+    opacity: 0;
+  }
+
+  .ai-kind {
+    color: var(--color-ink-400);
+    background-color: color-mix(in srgb, var(--color-background) 70%, transparent);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    transition:
+      color 0.35s,
+      background-color 0.35s,
+      box-shadow 0.35s;
+  }
+  .ai-kind-dot {
+    background-color: var(--color-ink-200);
+    transition: background-color 0.35s;
+  }
+  .ai-kind[data-on] {
+    color: var(--color-brand-600);
+    background-color: var(--color-brand-50);
+    box-shadow: inset 0 0 0 1px var(--color-brand-200);
+  }
+  .ai-kind[data-on] .ai-kind-dot {
+    background-color: var(--color-brand-500);
+  }
+  .ai-kind-icon {
+    opacity: 0.45;
+    transition: opacity 0.35s;
+  }
+  .ai-kind[data-on] .ai-kind-icon {
+    opacity: 1;
+  }
+
+  .ai-pose {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.5em) scale(0.94);
+    transform-origin: 50% 100%;
+    transition:
+      opacity 0.25s linear,
+      transform 0.35s var(--ease-out-soft),
+      visibility 0s 0.25s;
+  }
+  .ai-pose[data-on] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.25s linear,
+      transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
+      visibility 0s;
+  }
+
+  .ai-bar {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.2s linear;
+  }
+  .ai-bar[data-on] {
+    transform: none;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .ai-swap {
+    animation: ai-swap 0.4s var(--ease-out-soft) both;
+  }
+  .ai-tick {
+    animation: ai-tick 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+
+  .ai-gear-a {
+    animation: ai-gear 4.5s linear infinite;
+  }
+  .ai-gear-b {
+    animation: ai-gear 3.5s linear infinite reverse;
+  }
+  svg:not([data-on]) > .ai-gear,
+  [data-paused] .ai-gear {
+    animation-play-state: paused;
+  }
+}
+@keyframes ai-swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+@keyframes ai-tick {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes ai-gear {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@layer components {
+  /* FlowCanvas: the canvas's own grid, its nodes and what runs through it. */
+  .fc-canvas {
+    background-image: radial-gradient(circle at 1px 1px, var(--color-ink-100) 1.2px, transparent 0);
+    background-size: 1.9em 1.9em;
+  }
+  .fc-node {
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 0.6em 1.4em -0.9em rgb(27 35 66 / 0.25);
+    transition: box-shadow 0.4s var(--ease-out-soft);
+  }
+  .fc-node[data-on] {
+    box-shadow:
+      0 0 0 2px var(--color-brand-500),
+      0 1em 2em -1em rgb(41 77 254 / 0.5);
+  }
+  .fc-edge {
+    transition: opacity 0.25s linear;
+  }
+  .fc-edge[data-on] {
+    transition:
+      clip-path 0.5s cubic-bezier(0.45, 0, 0.2, 1),
+      opacity 0.05s linear;
+  }
+  .fc-done {
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity 0.2s linear,
+      transform 0.2s linear;
+  }
+  .fc-done[data-on] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s linear,
+      transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  /* AutomationPanel */
+  .ap-rule {
+    box-shadow: inset 0 0 0 1px transparent;
+    transition:
+      background-color 0.35s,
+      box-shadow 0.35s;
+  }
+  .ap-rule[data-on] {
+    background-color: var(--color-brand-50);
+    box-shadow: inset 0 0 0 1px var(--color-brand-200);
+  }
+  .ap-line {
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+    transition: transform 0.2s linear;
+  }
+  .ap-line[data-on] {
+    transform: none;
+    transition: transform 0.4s var(--ease-out-soft);
+  }
+  .ap-spin {
+    opacity: 0;
+    background: conic-gradient(from 0deg, transparent 25%, var(--color-brand-500));
+    -webkit-mask: radial-gradient(closest-side, transparent 82%, #000 84%);
+    mask: radial-gradient(closest-side, transparent 82%, #000 84%);
+    animation: ai-gear 0.9s linear infinite;
+    animation-play-state: paused;
+  }
+  .ap-spin[data-on] {
+    opacity: 1;
+    animation-play-state: running;
+  }
+  [data-paused] .ap-spin {
+    animation-play-state: paused;
+  }
+  .ap-tick {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  .ap-tick[data-on] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.15s linear,
+      transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .ap-entry {
+    animation: ap-entry 0.5s var(--ease-out-soft) both;
+  }
+
+  /* FAQ: the answer slides open where the browser can animate it. */
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+  .faq::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 0.35s var(--ease-out-soft),
+      opacity 0.25s linear,
+      content-visibility 0.35s allow-discrete;
+  }
+  .faq[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+@keyframes ap-entry {
+  from {
+    opacity: 0;
+    transform: translateY(-0.9em);
+  }
+}
+
+/* ERP & CRM's scenes (ErpCrmCanvas, ErpModules, CrmPipeline). */
+@layer components {
+  .ec-row {
+    background-color: var(--color-surface-raised);
+    box-shadow: 0 0 0 1px var(--color-ink-100);
+    transition:
+      background-color 0.35s,
+      box-shadow 0.35s;
+  }
+  .ec-row[data-on] {
+    background-color: var(--color-brand-50);
+    box-shadow: 0 0 0 2px var(--color-brand-400);
+  }
+  .ec-line {
+    background-color: var(--color-ink-100);
+    transition: background-color 0.35s;
+  }
+  .ec-line[data-on] {
+    background-color: var(--color-brand-500);
+  }
+  .ec-tab {
+    color: var(--color-ink-500);
+    transition:
+      color 0.3s,
+      background-color 0.3s;
+  }
+  .ec-tab[data-on] {
+    color: var(--color-brand-600);
+    background-color: var(--color-brand-50);
+  }
+  .ec-card-in {
+    animation: ec-card-in 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+}
+@keyframes ec-card-in {
+  from {
+    opacity: 0;
+    transform: translateX(-1.2em) scale(0.94);
+  }
+}
+
+/* Apps' scenes (DevicesSync, SyncPhone, FieldApp, DesktopApp). */
+@layer components {
+  .ap-phone {
+    outline: 0.22em solid transparent;
+    outline-offset: 0.3em;
+    transition: outline-color 0.35s;
+  }
+  .ap-phone[data-on] {
+    outline-color: var(--color-brand-400);
+  }
+  .ap-push {
+    opacity: 0;
+    transform: translateY(-0.8em) scale(0.96);
+    transition:
+      opacity 0.2s linear,
+      transform 0.25s linear;
+  }
+  .ap-push[data-on] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s linear,
+      transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .ap-tap,
+  .ap-key {
+    transition:
+      transform 0.18s var(--ease-out-soft),
+      background-color 0.3s,
+      color 0.3s;
+  }
+  .ap-tap[data-press] {
+    transform: scale(0.95);
+  }
+  .ap-key[data-on] {
+    transform: scale(0.85);
+    background-color: var(--color-brand-500);
+    color: #ffffff;
+  }
+  /* Hidden too, or the round cap leaves a dot where the stroke ends. */
+  .ap-sign {
+    opacity: 0;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .ap-sign[data-on] {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s cubic-bezier(0.5, 0, 0.3, 1);
+  }
+}
+
+
